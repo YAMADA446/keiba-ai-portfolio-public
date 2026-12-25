@@ -1,0 +1,24 @@
+# 架空のデータだけで動くデモ。通信もAIも使わない。
+#   docker compose -f compose.demo.yaml up --build   → http://localhost:8090
+name: keiba-demo
+services:
+  nginx:
+    image: nginx:1.29-alpine
+    ports: ["127.0.0.1:${DEMO_PORT:-8090}:80"]
+    volumes: ["./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [api, web]
+  web:
+    build: ./frontend
+  api:
+    build: ./backend
+    command: sh -c "alembic upgrade head && python -m app.demo && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://keiba:demo@db/keiba
+      RACES_DIR: /tmp/races
+      DEMO: "1"
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: keiba, POSTGRES_DB: keiba, POSTGRES_PASSWORD: demo }
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U keiba"], interval: 3s, retries: 20 }

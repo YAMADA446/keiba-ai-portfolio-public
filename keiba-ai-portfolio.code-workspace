@@ -1,0 +1,114 @@
+{
+	"folders": [
+		{ "name": "ルート", "path": "." },
+		{ "name": "frontend（Next.js）", "path": "frontend" },
+		{ "name": "backend（FastAPI）", "path": "backend" },
+		{ "name": "bridge（AIの橋渡し）", "path": "bridge" }
+	],
+	"settings": {
+		"files.encoding": "utf8",
+		"files.eol": "\n",
+		"files.insertFinalNewline": true,
+		"files.trimTrailingWhitespace": true,
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/.pytest_cache": true,
+			"**/.DS_Store": true,
+			"**/*.tsbuildinfo": true
+		},
+		"search.exclude": {
+			"**/node_modules": true,
+			"**/.next": true,
+			"**/test-results": true,
+			"**/.env": true,
+			"記録/**": true,
+			"出馬表/**": true
+		},
+		"python.terminal.useEnvFile": true,
+		"python.defaultInterpreterPath": "${workspaceFolder:ルート}/.venv/bin/python",
+		"ruff.interpreter": ["${workspaceFolder:ルート}/.venv/bin/python"],
+		"[python]": {
+			"editor.defaultFormatter": "charliermarsh.ruff",
+			"editor.formatOnSave": true,
+			"editor.rulers": [120]
+		},
+		"python.testing.pytestEnabled": true,
+		"[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+		"[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+		"[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+		"[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+		"[markdown]": { "files.trimTrailingWhitespace": false },
+		"typescript.tsdk": "frontend/node_modules/typescript/lib",
+		"eslint.workingDirectories": ["frontend"]
+	},
+	"extensions": {
+		"recommendations": [
+			"charliermarsh.ruff",
+			"ms-python.python",
+			"dbaeumer.vscode-eslint",
+			"esbenp.prettier-vscode",
+			"vitest.explorer",
+			"ms-playwright.playwright",
+			"ms-azuretools.vscode-docker",
+			"anthropic.claude-code"
+		]
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "検査をまとめて実行（check.sh）",
+				"type": "shell",
+				"command": "scripts/check.sh",
+				"options": { "cwd": "${workspaceFolder:ルート}" },
+				"group": { "kind": "test", "isDefault": true },
+				"problemMatcher": []
+			},
+			{
+				"label": "デモを起動（架空データ :8090）",
+				"type": "shell",
+				"command": "docker compose -f compose.demo.yaml up --build",
+				"options": { "cwd": "${workspaceFolder:ルート}" },
+				"isBackground": true,
+				"problemMatcher": []
+			},
+			{
+				"label": "本番を起動（start.sh :8080）",
+				"type": "shell",
+				"command": "./start.sh",
+				"options": { "cwd": "${workspaceFolder:ルート}" },
+				"problemMatcher": []
+			},
+			{
+				"label": "再起動（restart.sh）",
+				"type": "shell",
+				"command": "./restart.sh",
+				"options": { "cwd": "${workspaceFolder:ルート}" },
+				"problemMatcher": []
+			},
+			{
+				"label": "停止（stop.sh）",
+				"type": "shell",
+				"command": "./stop.sh",
+				"options": { "cwd": "${workspaceFolder:ルート}" },
+				"problemMatcher": []
+			},
+			{
+				"label": "frontend のテスト（vitest）",
+				"type": "shell",
+				"command": "npx vitest run",
+				"options": { "cwd": "${workspaceFolder:frontend（Next.js）}" },
+				"group": "test",
+				"problemMatcher": []
+			},
+			{
+				"label": "bridge のテスト",
+				"type": "shell",
+				"command": "python3 -m unittest test_bridge",
+				"options": { "cwd": "${workspaceFolder:bridge（AIの橋渡し）}" },
+				"group": "test",
+				"problemMatcher": []
+			}
+		]
+	}
+}

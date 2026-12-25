@@ -1,0 +1,8 @@
+.env
+.git
+記録
+**/*.pdf
+**/*.csv
+**/node_modules
+**/.next
+**/__pycache__

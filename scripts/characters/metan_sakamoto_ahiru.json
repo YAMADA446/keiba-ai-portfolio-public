@@ -1,0 +1,27 @@
+{
+  "_説明": "坂本アヒル氏の四国めたんの立ち絵（AI BunCho の表情ちがいの絵）から、動画で使う差分を作る組み合わせ。絵は利用者が入手する（Gitに入れない）。docs/video.md を参照",
+  "name": "四国めたん",
+  "credit": "坂本アヒル「四国めたん立ち絵素材」",
+  "voice": { "speaker": 2 },
+  "base": "neutral.webp",
+  "boxes": {
+    "brows": [[108, 76, 145, 99], [165, 64, 205, 85]],
+    "eyes": [[108, 99, 155, 143], [165, 85, 218, 132]],
+    "mouth": [[152, 143, 192, 168]]
+  },
+  "eyes": { "open": "neutral.webp", "closed": "sorrow.webp" },
+  "moods": {
+    "normal": {
+      "brows": "neutral.webp",
+      "mouth": { "closed": "neutral.webp", "half": "fun.webp", "open": "joy.webp" }
+    },
+    "happy": {
+      "brows": "joy.webp",
+      "mouth": { "closed": "neutral.webp", "half": "fun.webp", "open": "joy.webp" }
+    },
+    "sad": {
+      "brows": "sorrow.webp",
+      "mouth": { "closed": "neutral.webp", "half": "sorrow.webp", "open": "joy.webp" }
+    }
+  }
+}

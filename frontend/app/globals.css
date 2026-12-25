@@ -1,0 +1,892 @@
+:root {
+  /* 明るく陽気な配色。明るい画面だけにする */
+  color-scheme: light;
+  /* 下地（約70%） */
+  --bg: #fffdf5; /* クリームホワイト */
+  --card: #ffffff;
+  --zebra: #f4fbf6; /* 表の1行おき */
+  /* メイン（約25%） */
+  --turf: #4caf50; /* 芝の緑。背景と飾りに使う */
+  --turf-soft: #81c784; /* ホバーや強調の枠 */
+  --main: #2e7d32; /* 緑の文字。白地で読める濃さ（5.1:1） */
+  /* アクセント（約5%） */
+  --pop: #ff9800; /* 実行するボタン。選択中には使わない */
+  --pop-hover: #f57c00;
+  --sun: #ffd54f; /* ハイライト・吹き出し */
+  --sun-soft: #fff8e1; /* 吹き出しの中 */
+  --honmei: #ff5252; /* ◎ */
+  /* 文字と線 */
+  --fg: #3e2723; /* こげ茶 */
+  --sub: #6d4c41;
+  --line: #e0e0d1;
+  --bad: #d32f2f; /* 誤りの文字。白地で読める赤（5.0:1） */
+  --bar: var(--turf);
+  --radius: 16px;
+  --radius-s: 12px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px/1.65 system-ui,
+    "Hiragino Sans",
+    sans-serif;
+}
+header {
+  /* 上のメニューは、縦にスクロールしても画面の上に残す */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--turf);
+  box-shadow: 0 2px 0 var(--turf-soft);
+}
+header nav {
+  max-width: 1240px; /* 9つの項目と、処理の件数が1段に入る幅 */
+  margin: auto;
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+/* 項目は1段に並べる。入りきらない画面では、ここだけを横に流す */
+header .strip {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding-right: 2px; /* 最後の項目の端が、幅の端数で欠けないように */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* 緑の上の文字は、白だと薄いのでこげ茶にする（5.0:1） */
+header nav a {
+  flex: none;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+header nav a:hover {
+  background: var(--turf-soft);
+}
+header nav a[aria-current="page"] {
+  background: var(--card);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* 枠の線が、横に流す箱の端で切れないよう内側に引く */
+header nav a:focus-visible {
+  outline-color: var(--fg);
+  outline-offset: -3px;
+}
+header .group {
+  flex: none;
+  margin-left: 8px;
+  padding: 0 4px 0 12px;
+  border-left: 2px solid var(--fg);
+  font-size: 13px;
+}
+header .badge {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sun);
+  font-size: 13px;
+}
+header .badge.stopped {
+  background: var(--bad);
+  color: var(--card);
+}
+header nav .logo {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-right: 4px;
+  color: var(--fg);
+  font-size: 18px;
+}
+/* 入りきらない画面では2段にする。スクロールしたときは、下の段（項目）だけを残す */
+@media (max-width: 1240px) {
+  header {
+    top: -44px;
+  }
+  header nav {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-bottom: 4px;
+  }
+  header .jobs {
+    margin-left: auto;
+  }
+  header .strip {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+/* スマホでは、件数が2つ出ても上の段に収める */
+@media (max-width: 480px) {
+  header nav .logo {
+    font-size: 16px;
+  }
+  header nav .jobs {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+  header .badge {
+    margin-left: 3px;
+    padding: 1px 5px;
+    font-size: 12px;
+  }
+}
+/* キャラクター「ハロン」の丸い枠。絵は public/mascot/（docs/mascot.md） */
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  background: var(--sun);
+  object-fit: cover;
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px;
+}
+a {
+  color: var(--main);
+}
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0 0 18px;
+  box-shadow: 0 3px 0 var(--line);
+}
+h1 {
+  font-size: 22px;
+  margin: 8px 0 16px;
+  padding-left: 12px;
+  border-left: 6px solid var(--turf);
+}
+h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 3px dotted var(--turf-soft);
+}
+/* 折りたたんだ枠。見出しを押すと開く */
+section.fold {
+  padding: 10px 18px;
+}
+.fold summary {
+  cursor: pointer;
+}
+.fold summary h2 {
+  display: inline;
+  margin-right: 12px;
+  border: 0;
+}
+.fold details[open] > summary {
+  margin-bottom: 12px;
+}
+/* 見出しの上の、戻る・前・次のリンク */
+.links {
+  display: flex;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+/* 開催日の進み具合。状態は文字でも出す */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: grid;
+  align-content: start;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+}
+.steps .state {
+  font-size: 13px;
+}
+.steps .done {
+  border-color: var(--turf-soft);
+  background: var(--zebra);
+}
+.steps .moving {
+  border-color: var(--sun);
+  background: var(--sun-soft);
+}
+.steps .next {
+  border-color: var(--pop);
+}
+.steps .next .state {
+  font-weight: 700;
+}
+.steps .stopped {
+  border-color: var(--bad);
+}
+.guide {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+.guide p {
+  margin: 4px 0;
+}
+/* 収支の推移。線は1本だけなので、凡例は出さない */
+.trend {
+  margin-top: 8px;
+}
+.trend .readout {
+  display: flex;
+  gap: 0 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 4px 0;
+}
+.trend .readout b {
+  font-size: 22px;
+}
+.trend svg {
+  display: block;
+  touch-action: pan-y;
+}
+.trend text {
+  fill: var(--sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.trend line {
+  stroke: var(--line);
+}
+.trend .zero,
+.trend .cross {
+  stroke: var(--sub);
+}
+.trend .cross {
+  opacity: 0.4;
+}
+.trend polyline {
+  fill: none;
+  stroke: var(--main);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.trend circle {
+  fill: var(--main);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.marks {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 8px;
+}
+tr.reason td {
+  background: var(--card);
+  white-space: normal;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  color: var(--sub);
+  font-size: 13px;
+  border-bottom: 2px solid var(--turf-soft);
+}
+/* 行の見出しは、列の見出しと違って太い線を引かない */
+th[scope="row"] {
+  border-bottom: 1px solid var(--line);
+}
+tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+td.w {
+  white-space: normal;
+  min-width: 220px;
+}
+button,
+a.button {
+  font: inherit;
+  padding: 6px 16px;
+  border: 2px solid var(--pop);
+  border-radius: var(--radius-s);
+  background: var(--pop);
+  /* 橙の上も、白より読みやすいこげ茶（6.4:1） */
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pop-hover);
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+button:hover:not(:disabled),
+a.button:hover {
+  background: var(--pop-hover);
+  border-color: var(--pop-hover);
+}
+button:active:not(:disabled),
+a.button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+:focus-visible {
+  outline: 3px solid var(--pop-hover);
+  outline-offset: 2px;
+}
+a.button {
+  display: inline-block;
+  text-decoration: none;
+}
+button.s {
+  background: var(--card);
+  border-color: var(--turf-soft);
+  color: var(--main);
+  box-shadow: 0 3px 0 var(--turf-soft);
+}
+button.s:hover:not(:disabled) {
+  background: var(--zebra);
+  border-color: var(--turf);
+}
+/* 選んでいるもの（タブ・日付など）は緑。オレンジは、押すと何かが動くボタンだけに使う */
+button[aria-pressed="true"],
+button[aria-selected="true"],
+button[aria-pressed="true"]:hover:not(:disabled),
+button[aria-selected="true"]:hover:not(:disabled) {
+  background: var(--turf);
+  border-color: var(--main);
+  color: var(--fg);
+  box-shadow: 0 3px 0 var(--main);
+}
+/* 表の中の小さいボタン */
+button.small {
+  padding: 1px 10px;
+  font-size: 13px;
+  box-shadow: none;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+input,
+textarea,
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--fg);
+  max-width: 100%;
+}
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--turf-soft);
+}
+textarea {
+  width: 100%;
+  min-height: 90px;
+}
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 8px 0;
+}
+.row.payout {
+  margin: 0; /* 検索の欄の中で、ほかの項目と下をそろえる */
+}
+.yen {
+  display: flex;
+  gap: 4px;
+  align-items: end;
+}
+.yen button {
+  padding: 6px 10px;
+}
+label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 長い入力欄を、画面の幅で縮める */
+  min-width: 0;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.sub {
+  color: var(--sub);
+  font-size: 13px;
+}
+.err {
+  color: var(--bad);
+}
+.pre {
+  white-space: pre-wrap;
+}
+.talk {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+.said {
+  max-width: 85%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+.said.mine {
+  justify-self: end;
+  background: var(--zebra);
+}
+.skip td {
+  color: var(--sub);
+}
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.kpi b {
+  display: block;
+  font-size: 22px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 150px 1fr 60px;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+}
+.bar i {
+  display: block;
+  height: 14px;
+  background: var(--bar);
+  border-radius: 0 999px 999px 0;
+  min-width: 2px;
+}
+fieldset {
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  margin: 10px 0;
+  padding: 6px 12px;
+}
+legend {
+  color: var(--sub);
+  font-size: 13px;
+}
+label.ck {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--fg);
+}
+.code {
+  font-size: 22px;
+}
+.demo {
+  border: 2px solid var(--sun);
+  border-radius: var(--radius-s);
+  background: var(--sun-soft);
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+td.name {
+  white-space: normal;
+  min-width: 150px;
+}
+
+/* プロンプトのプレビュー */
+.preview {
+  margin-top: 12px;
+}
+.preview .box {
+  max-height: 480px;
+  overflow: auto;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  font-size: 13px;
+}
+.preview.full .box {
+  max-height: none; /* 詳細の画面では、全部を出す */
+}
+.preview .outline {
+  margin: 4px 0 8px;
+  padding-left: 1.2em;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* 印。色だけに頼らず、記号そのものも出す */
+.mark {
+  font-weight: 700;
+}
+.mark.honmei {
+  color: var(--honmei);
+  font-size: 1.15em;
+}
+
+/* 枠番（JRAの8色）。丸いバッジにして、中に馬番を書く */
+.waku {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 700;
+}
+.waku.w1 {
+  background: #ffffff;
+  color: #3e2723;
+  border-color: #bdbdb0;
+}
+.waku.w2 {
+  background: #212121;
+  color: #ffffff;
+}
+.waku.w3 {
+  background: #d32f2f;
+  color: #ffffff;
+}
+.waku.w4 {
+  background: #1565c0;
+  color: #ffffff;
+}
+.waku.w5 {
+  background: #fdd835;
+  color: #3e2723;
+}
+.waku.w6 {
+  background: #2e7d32;
+  color: #ffffff;
+}
+.waku.w7 {
+  background: #fb8c00;
+  color: #3e2723;
+}
+.waku.w8 {
+  background: #f48fb1;
+  color: #3e2723;
+}
+
+/* キャラクターの吹き出し（AIの説明） */
+.say {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.say .avatar {
+  width: 56px;
+  height: 56px;
+  border-color: var(--turf-soft);
+}
+.say .bubble {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--sun-soft);
+  border: 2px solid var(--sun);
+}
+.say .bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 18px;
+  border: 8px solid transparent;
+  border-right-color: var(--sun);
+  border-left: 0;
+}
+
+/* ページ送り */
+.pager {
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* 動画の設定。素材の一覧と、レイアウトの入力欄・見本 */
+.assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.assets h3,
+.layout-form h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.assets img,
+.layout-form img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+.assets .pose {
+  max-height: 220px;
+  width: auto;
+}
+.assets audio {
+  width: 100%;
+}
+.layout-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-items: start;
+}
+.layout-form .look {
+  position: sticky;
+  top: 72px;
+}
+@media (max-width: 800px) {
+  .layout-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layout-form .look {
+    position: static;
+    order: -1;
+  }
+}
+input[type="color"] {
+  width: 64px;
+  height: 38px;
+  padding: 2px;
+}
+input[type="range"] {
+  padding: 6px 0;
+  accent-color: var(--main);
+}
+
+/* 台本を直す画面 */
+.lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.lines textarea {
+  min-height: 0;
+}
+.lines .count {
+  font-size: 12px;
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .lines li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+}
+.savebar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 0 0 18px;
+  padding: 10px 18px;
+  border: 2px solid var(--turf-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+@media (max-width: 700px) {
+  .savebar {
+    position: static; /* 狭い画面では、入力欄を隠さない */
+  }
+}
+
+/* 動画を作る前の試し見 */
+.scene-preview {
+  margin-top: 12px;
+  width: min(1000px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px 18px;
+  border: 2px solid var(--turf-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+}
+.scene-preview::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.scene-preview .screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 62dvh;
+  margin: 0 auto;
+  background: var(--zebra);
+}
+.scene-preview .screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scene-preview .screen p {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: var(--radius-s);
+  background: var(--card);
+}
+
+/* タブ。選んでいるものは「✓」と aria-selected でも示す */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+
+/* 買い目を見ながら、ネット投票へ入力する画面 */
+.entry-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+.entry.done {
+  border-color: var(--turf);
+  background: var(--zebra);
+}
+.entry h3 {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+}
+.entry h3 .sub {
+  font-weight: 400;
+}
+.entry h3 .price {
+  margin-left: auto;
+  font-size: 16px;
+}
+.entry dl {
+  margin: 0;
+  padding: 0 16px;
+}
+.entry dl > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+.entry dl > div + div {
+  border-top: 1px dashed var(--line);
+}
+.entry dt {
+  font-size: 17px;
+  font-weight: 700;
+}
+.entry dd {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.entry .horse {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.entry .horse > b,
+.entry .waku {
+  min-width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+.entry .horse > b {
+  display: inline-grid;
+  place-items: center;
+}
+.entry label.ck {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.entry label.ck input {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--main);
+}
+@media (max-width: 480px) {
+  .entry dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

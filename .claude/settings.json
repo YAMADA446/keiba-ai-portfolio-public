@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": ["Bash(scripts/check.sh)", "Bash(npm run lint)", "Bash(npm test)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)"],
+    "ask": ["Bash(git push:*)", "Bash(gh repo create:*)", "Bash(./start.sh)"],
+    "deny": ["Read(./.env)", "Read(./記録/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write",
+        "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"" }]
+      }
+    ]
+  }
+}

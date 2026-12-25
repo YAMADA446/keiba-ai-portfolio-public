@@ -1,0 +1,38 @@
+.env
+.DS_Store
+記録/
+*.pdf
+*.csv
+!docs/handoff/**/*.csv
+node_modules/
+.venv/
+.next/
+__pycache__/
+.pytest_cache/
+test-results/
+cache/
+next-env.d.ts
+*.tsbuildinfo
+
+node_modules/
+.bridge.pid
+
+# 集めた出馬表と個人の記録は登録しない
+出馬表/
+結果と反省/
+
+# 手元だけの引き継ぎ
+.local/
+CLAUDE.local.md
+
+# 予想のプロンプト。正本はDBで、ファイルは取り込む入口（手元だけに置く。ADR 0009）
+プロンプト/予想/
+
+# レース選びのプロンプト（手元だけに置く。ADR 0008）
+プロンプト/レース選び/
+
+# 作業中の出馬表・反省・プロンプト案（手元だけに置く）
+works/
+# 動画（ADR 0011）：作った動画と、利用者が入手した立ち絵
+動画/
+素材/
